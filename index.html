@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alta de Línea de Confianza - Stellar Testnet</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+    .container { max-width: 800px; margin: 0 auto; }
+    h1 { color: #f8fafc; font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .subtitle { color: #94a3b8; margin-bottom: 2rem; font-size: 0.9rem; }
+    .card {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #334155;
+    }
+    .card h2 { font-size: 1.1rem; margin-bottom: 1rem; color: #38bdf8; }
+    label { display: block; font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.4rem; margin-top: 0.8rem; }
+    input {
+      width: 100%;
+      padding: 0.7rem;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #e2e8f0;
+      font-family: monospace;
+      font-size: 0.85rem;
+    }
+    input:focus { outline: none; border-color: #38bdf8; }
+    button {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    button:hover:not(:disabled) { background: #7dd3fc; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.secondary {
+      background: transparent;
+      color: #38bdf8;
+      border: 1px solid #38bdf8;
+    }
+    .result {
+      background: #0f172a;
+      border-left: 4px solid #22c55e;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+      font-family: monospace;
+      font-size: 0.8rem;
+      word-break: break-all;
+    }
+    .result.error { border-left-color: #ef4444; }
+    .result.loading { border-left-color: #f59e0b; }
+    .hidden { display: none; }
+    .info { font-size: 0.75rem; color: #64748b; margin-top: 0.5rem; }
+    .badge {
+      display: inline-block;
+      background: #22c55e;
+      color: #0f172a;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      margin-left: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔗 Alta de Línea de Confianza</h1>
+    <p class="subtitle">Instrumento para abrir trustlines en Stellar Testnet · Proyecto UMSA - Alyto</p>
+
+    <!-- Paso 1: Crear cuenta -->
+    <div class="card">
+      <h2>1. Crear cuenta de prueba</h2>
+      <p class="info">Genera un par de claves nuevo y lo fondea con 10,000 XLM vía Friendbot.</p>
+      <button id="btnCrearCuenta">Generar y fondear cuenta</button>
+      <div id="resultCuenta" class="hidden"></div>
+    </div>
+
+    <!-- Paso 2: Abrir trustline -->
+    <div class="card">
+      <h2>2. Abrir línea de confianza</h2>
+      <label>Activo (código)</label>
+      <input id="inputAsset" value="USDC" placeholder="Ej: USDC">
+      
+      <label>Emisor (clave pública G...)</label>
+      <input id="inputIssuer" value="GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5" placeholder="G...">
+      
+      <label>Límite (opcional)</label>
+      <input id="inputLimit" value="1000" placeholder="Ej: 1000">
+      
+      <button id="btnAbrirTrustline">Abrir línea de confianza</button>
+      <div id="resultTrustline" class="hidden"></div>
+    </div>
+  </div>
+
+  <!-- SDK de Stellar -->
+  <script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@12.3.0/dist/stellar-sdk.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
