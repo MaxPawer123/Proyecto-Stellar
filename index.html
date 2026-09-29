@@ -55,6 +55,11 @@
       color: #38bdf8;
       border: 1px solid #38bdf8;
     }
+    button.kyc {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    button.kyc:hover:not(:disabled) { background: #fbbf24; }
     .result {
       background: #0f172a;
       border-left: 4px solid #22c55e;
@@ -67,6 +72,7 @@
     }
     .result.error { border-left-color: #ef4444; }
     .result.loading { border-left-color: #f59e0b; }
+    .result.kyc { border-left-color: #f59e0b; }
     .hidden { display: none; }
     .info { font-size: 0.75rem; color: #64748b; margin-top: 0.5rem; }
     .badge {
@@ -79,12 +85,31 @@
       font-weight: bold;
       margin-left: 0.5rem;
     }
+    .badge.warn { background: #f59e0b; }
+    .badge.kyc { background: #f59e0b; color: #0f172a; }
+    .config-badge {
+      display: inline-block;
+      background: #334155;
+      color: #94a3b8;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-family: monospace;
+      margin-left: 0.4rem;
+    }
+    .card.locked {
+      opacity: 0.5;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>🔗 Alta de Línea de Confianza</h1>
     <p class="subtitle">Instrumento para abrir trustlines en Stellar Testnet · Proyecto UMSA - Alyto</p>
+
+    <!-- Aviso dinámico de red -->
+    <div id="avisoRed" class="info"></div>
 
     <!-- Paso 1: Crear cuenta -->
     <div class="card">
@@ -94,20 +119,52 @@
       <div id="resultCuenta" class="hidden"></div>
     </div>
 
+    <!-- Paso 1.5: KYC (NUEVO) -->
+    <div class="card" id="cardKYC">
+      <h2>1.5. Verificación KYC <span class="badge kyc">SIMULADO</span></h2>
+      <p class="info">
+        En producción (Mainnet), el Anchor emisor verifica la identidad del usuario
+        antes de autorizar la apertura de la línea de confianza.
+        <br><br>
+        <strong>Estándares aplicables:</strong> SEP-12 (envío de datos KYC) y SEP-24 (interfaz hospedada).
+      </p>
+
+      <label style="margin-top:1rem;">
+        <input type="checkbox" id="chkTerminos" style="width:auto; margin-right:0.5rem;">
+        Acepto los términos y autorizo la verificación de identidad con el Anchor
+      </label>
+
+      <button id="btnKYC" class="kyc">Verificar identidad (KYC)</button>
+      <div id="resultKYC" class="hidden"></div>
+    </div>
+
     <!-- Paso 2: Abrir trustline -->
-    <div class="card">
+    <div class="card" id="cardTrustline">
       <h2>2. Abrir línea de confianza</h2>
+      <p class="info" id="infoBloqueo">🔒 Debes completar el KYC antes de abrir la trustline.</p>
+
       <label>Activo (código)</label>
-      <input id="inputAsset" value="USDC" placeholder="Ej: USDC">
+      <input id="inputAsset" placeholder="Ej: USDC">
       
       <label>Emisor (clave pública G...)</label>
-      <input id="inputIssuer" value="GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5" placeholder="G...">
+      <input id="inputIssuer" placeholder="G... (ingresa la clave del Anchor)">
       
       <label>Límite (opcional)</label>
-      <input id="inputLimit" value="1000" placeholder="Ej: 1000">
+      <input id="inputLimit" placeholder="Ej: 1000">
       
       <button id="btnAbrirTrustline">Abrir línea de confianza</button>
       <div id="resultTrustline" class="hidden"></div>
+    </div>
+
+    <!-- Nota sobre KYC -->
+    <div class="card" style="border-color:#f59e0b;">
+      <h2 style="color:#f59e0b;">🏦 Nota sobre KYC</h2>
+      <p class="info">
+        En producción (Mainnet), el KYC lo realiza el <strong>Anchor emisor</strong>
+        (por ejemplo, Alyto), no la red Stellar. El instrumento solo actúa como
+        puente entre el usuario y el Anchor. En Testnet se simula porque los
+        fondos son de prueba y no hay activos reales en juego.
+      </p>
     </div>
   </div>
 
